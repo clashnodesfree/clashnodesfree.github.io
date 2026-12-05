@@ -339,24 +339,9 @@ VPN通过加密隧道将用户流量转发到中转服务器，再由该服务�
     </div>
 <h4>FAQ</h4>
 <div class="panel panel-default">
-    <div class="panel-heading"><h5>Nekoray 节点订阅自动更新如何配置？</h5></div>
+    <div class="panel-heading"><h5>Sing-box 可以替换 Clash 的 YAML 配置吗？</h5></div>
     <div class="panel-body">
-        用户可添加订阅 URL，Nekoray 会定期下载并替换旧节点。这样可保证节点列表始终最新，减少手动维护，提高使用效率，同时保证网络访问稳定可靠。<hr />    </div>
-</div>
-<div class="panel panel-default">
-    <div class="panel-heading"><h5>Clash 如何通过策略组实现多节点负载均衡？</h5></div>
-    <div class="panel-body">
-        Clash 支持策略组功能，可以根据节点延迟、地区或用途自动选择最佳节点处理流量，实现多节点负载均衡。有效提高访问速度和稳定性，保证网页浏览、视频播放和游戏流畅。<hr />    </div>
-</div>
-<div class="panel panel-default">
-    <div class="panel-heading"><h5>Shadowrocket 的节点测速结果如何优化网络体验？</h5></div>
-    <div class="panel-body">
-        Shadowrocket 测量节点延迟和丢包率，将延迟低的节点优先使用。结合策略组和分流规则，可提升网页浏览、视频播放和游戏的访问速度和稳定性，优化整体网络体验。<hr />    </div>
-</div>
-<div class="panel panel-default">
-    <div class="panel-heading"><h5>Clash 的策略组如何提升分流效率？</h5></div>
-    <div class="panel-body">
-        策略组可以将多个节点或规则组合在一起，实现按条件自动选择最佳节点。通过策略组，用户无需手动切换节点即可根据延迟、地理位置或流量类型自动分流，提高网络效率。<hr />    </div>
+        可以。Sing-box 原生支持解析 Clash YAML 配置，并自动转换为自身 JSON 结构。节点和规则基本兼容，但部分脚本和自定义插件可能需要手动调整。<hr />    </div>
 </div>
 <div class="panel panel-default">
     <div class="panel-heading"><h5>Mihomo 如何进行远程控制管理？</h5></div>
@@ -364,14 +349,29 @@ VPN通过加密隧道将用户流量转发到中转服务器，再由该服务�
         可在配置中启用 external-controller 并绑定管理端口，使用 WebUI 或 Mihomo Dashboard 登录。可远程查看节点状态、切换代理、编辑规则，非常适合在服务器上集中管理多个客户端。<hr />    </div>
 </div>
 <div class="panel panel-default">
-    <div class="panel-heading"><h5>VMess AEAD 加密能防止哪些风险？</h5></div>
-    <div class="panel-body">
-        AEAD 加密可防止数据篡改、重放攻击和流量特征泄露。在高封锁环境下使用，有助于保持节点长期可用，保证数据安全和连接稳定性。<hr />    </div>
-</div>
-<div class="panel panel-default">
     <div class="panel-heading"><h5>Hysteria2 使用哪种加密算法？</h5></div>
     <div class="panel-body">
         Hysteria2 默认使用 AEAD 加密算法（如 ChaCha20-Poly1305），并可结合 TLS 层加密保障安全性。其设计兼顾速度与抗干扰能力，适合高延迟跨境网络环境。<hr />    </div>
+</div>
+<div class="panel panel-default">
+    <div class="panel-heading"><h5>Nekoray 节点订阅自动更新如何配置？</h5></div>
+    <div class="panel-body">
+        用户可添加订阅 URL，Nekoray 会定期下载并替换旧节点。这样可保证节点列表始终最新，减少手动维护，提高使用效率，同时保证网络访问稳定可靠。<hr />    </div>
+</div>
+<div class="panel panel-default">
+    <div class="panel-heading"><h5>WinXray 的多节点分流如何设置？</h5></div>
+    <div class="panel-body">
+        可通过策略组定义不同节点用途和优先级，结合规则文件将特定域名、IP 或端口流量分流至相应节点，实现游戏、视频或网页加速，并优化整体网络性能和稳定性。<hr />    </div>
+</div>
+<div class="panel panel-default">
+    <div class="panel-heading"><h5>Clash 的策略组如何提升分流效率？</h5></div>
+    <div class="panel-body">
+        策略组可以将多个节点或规则组合在一起，实现按条件自动选择最佳节点。通过策略组，用户无需手动切换节点即可根据延迟、地理位置或流量类型自动分流，提高网络效率。<hr />    </div>
+</div>
+<div class="panel panel-default">
+    <div class="panel-heading"><h5>VMess AEAD 加密能防止哪些风险？</h5></div>
+    <div class="panel-body">
+        AEAD 加密可防止数据篡改、重放攻击和流量特征泄露。在高封锁环境下使用，有助于保持节点长期可用，保证数据安全和连接稳定性。<hr />    </div>
 </div>
 <div class="panel panel-default">
     <div class="panel-heading"><h5>Shadowsocks 密码泄露后应如何应对？</h5></div>
@@ -379,14 +379,14 @@ VPN通过加密隧道将用户流量转发到中转服务器，再由该服务�
         立即更改服务端密码与相应的端口，检查服务器是否存在异常连接或 root 活动，查看日志并封禁可疑 IP。若使用多人共享节点，建议为每个用户单独分配独立端口与密码以降低风险传播。<hr />    </div>
 </div>
 <div class="panel panel-default">
-    <div class="panel-heading"><h5>Sing-box 可以替换 Clash 的 YAML 配置吗？</h5></div>
+    <div class="panel-heading"><h5>Shadowrocket 的节点测速结果如何优化网络体验？</h5></div>
     <div class="panel-body">
-        可以。Sing-box 原生支持解析 Clash YAML 配置，并自动转换为自身 JSON 结构。节点和规则基本兼容，但部分脚本和自定义插件可能需要手动调整。<hr />    </div>
+        Shadowrocket 测量节点延迟和丢包率，将延迟低的节点优先使用。结合策略组和分流规则，可提升网页浏览、视频播放和游戏的访问速度和稳定性，优化整体网络体验。<hr />    </div>
 </div>
 <div class="panel panel-default">
-    <div class="panel-heading"><h5>WinXray 的多节点分流如何设置？</h5></div>
+    <div class="panel-heading"><h5>Clash 如何通过策略组实现多节点负载均衡？</h5></div>
     <div class="panel-body">
-        可通过策略组定义不同节点用途和优先级，结合规则文件将特定域名、IP 或端口流量分流至相应节点，实现游戏、视频或网页加速，并优化整体网络性能和稳定性。    </div>
+        Clash 支持策略组功能，可以根据节点延迟、地区或用途自动选择最佳节点处理流量，实现多节点负载均衡。有效提高访问速度和稳定性，保证网页浏览、视频播放和游戏流畅。    </div>
 </div>
 <div class="panel panel-default mt-5">
     <div class="panel-heading">
@@ -434,16 +434,16 @@ VPN通过加密隧道将用户流量转发到中转服务器，再由该服务�
     </div>
     <div class="panel-body">
         <ul class="p-0 x-0" style="list-style: none;margin: 0;padding: 0;">
-                        <li class="py-2"><a href="/free-nodes/free-subscribe-node-2026-11-19.htm" title="11月19日|Clash节点/V2ray节点/Singbox节点/Trojan节点/SSR节点/Shadowrocket节点每天更新21.2M/S免费节点订阅链接地址">11月19日|Clash节点/V2ray节点/Singbox节点/Trojan节点/SSR节点/Shadowrocket节点每天更新21.2M/S免费节点订阅链接地址</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/2026-10-14-clash-node.htm" title="10月14日|Clash节点/Shadowrocket节点/V2ray节点/Singbox节点/Trojan节点/SSR节点每天更新22.6M/S免费节点订阅链接地址">10月14日|Clash节点/Shadowrocket节点/V2ray节点/Singbox节点/Trojan节点/SSR节点每天更新22.6M/S免费节点订阅链接地址</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/node-share-links-2026-11-27.htm" title="11月27日|Shadowrocket节点/Clash节点/V2ray节点/Singbox节点/SSR节点/Trojan节点每天更新18.8M/S免费节点订阅链接地址">11月27日|Shadowrocket节点/Clash节点/V2ray节点/Singbox节点/SSR节点/Trojan节点每天更新18.8M/S免费节点订阅链接地址</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/2026-11-20-free-shadowrocket-node.htm" title="11月20日|Trojan节点/SSR节点/Singbox节点/Clash节点/V2ray节点/Shadowrocket节点每天更新21.4M/S免费节点订阅链接地址">11月20日|Trojan节点/SSR节点/Singbox节点/Clash节点/V2ray节点/Shadowrocket节点每天更新21.4M/S免费节点订阅链接地址</a><hr /></li>
                         <li class="py-2"><a href="/free-nodes/2026-11-4-free-ssr-subscribe.htm" title="11月4日|Clash节点/Shadowrocket节点/SSR节点/Trojan节点/Singbox节点/V2ray节点每天更新21M/S免费节点订阅链接地址">11月4日|Clash节点/Shadowrocket节点/SSR节点/Trojan节点/Singbox节点/V2ray节点每天更新21M/S免费节点订阅链接地址</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/2026-11-12-clash-v2ray-ss-ssr.htm" title="11月12日|Shadowrocket节点/SSR节点/V2ray节点/Trojan节点/Singbox节点/Clash节点每天更新18.9M/S免费节点订阅链接地址">11月12日|Shadowrocket节点/SSR节点/V2ray节点/Trojan节点/Singbox节点/Clash节点每天更新18.9M/S免费节点订阅链接地址</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/free-high-speed-nodes-2026-11-11.htm" title="11月11日|Shadowrocket节点/SSR节点/V2ray节点/Singbox节点/Trojan节点/Clash节点每天更新21.3M/S免费节点订阅链接地址">11月11日|Shadowrocket节点/SSR节点/V2ray节点/Singbox节点/Trojan节点/Clash节点每天更新21.3M/S免费节点订阅链接地址</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/free-node-subscribe-links-2026-11-3.htm" title="11月3日|Clash节点/Trojan节点/SSR节点/Singbox节点/Shadowrocket节点/V2ray节点每天更新22.2M/S免费节点订阅链接地址">11月3日|Clash节点/Trojan节点/SSR节点/Singbox节点/Shadowrocket节点/V2ray节点每天更新22.2M/S免费节点订阅链接地址</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/free-clash-subscribe-2026-10-17.htm" title="10月17日|Singbox节点/Clash节点/Shadowrocket节点/V2ray节点/Trojan节点/SSR节点每天更新23M/S免费节点订阅链接地址">10月17日|Singbox节点/Clash节点/Shadowrocket节点/V2ray节点/Trojan节点/SSR节点每天更新23M/S免费节点订阅链接地址</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/free-high-speed-nodes-2026-11-17.htm" title="11月17日|Singbox节点/SSR节点/Trojan节点/Shadowrocket节点/V2ray节点/Clash节点每天更新20.6M/S免费节点订阅链接地址">11月17日|Singbox节点/SSR节点/Trojan节点/Shadowrocket节点/V2ray节点/Clash节点每天更新20.6M/S免费节点订阅链接地址</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/2026-10-28-node-share.htm" title="10月28日|V2ray节点/Shadowrocket节点/Singbox节点/Clash节点/Trojan节点/SSR节点每天更新22.5M/S免费节点订阅链接地址">10月28日|V2ray节点/Shadowrocket节点/Singbox节点/Clash节点/Trojan节点/SSR节点每天更新22.5M/S免费节点订阅链接地址</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/2026-11-10-free-node-subscribe.htm" title="11月10日|Trojan节点/Clash节点/Shadowrocket节点/V2ray节点/SSR节点/Singbox节点每天更新20.4M/S免费节点订阅链接地址">11月10日|Trojan节点/Clash节点/Shadowrocket节点/V2ray节点/SSR节点/Singbox节点每天更新20.4M/S免费节点订阅链接地址</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/free-subscribe-node-2026-11-5.htm" title="11月5日|Trojan节点/V2ray节点/Clash节点/Singbox节点/SSR节点/Shadowrocket节点每天更新18.6M/S免费节点订阅链接地址">11月5日|Trojan节点/V2ray节点/Clash节点/Singbox节点/SSR节点/Shadowrocket节点每天更新18.6M/S免费节点订阅链接地址</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/2026-11-6-free-shadowrocket-node.htm" title="11月6日|SSR节点/V2ray节点/Clash节点/Shadowrocket节点/Trojan节点/Singbox节点每天更新18.6M/S免费节点订阅链接地址">11月6日|SSR节点/V2ray节点/Clash节点/Shadowrocket节点/Trojan节点/Singbox节点每天更新18.6M/S免费节点订阅链接地址</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/free-subscribe-node-2026-11-19.htm" title="11月19日|Clash节点/V2ray节点/Singbox节点/Trojan节点/SSR节点/Shadowrocket节点每天更新21.2M/S免费节点订阅链接地址">11月19日|Clash节点/V2ray节点/Singbox节点/Trojan节点/SSR节点/Shadowrocket节点每天更新21.2M/S免费节点订阅链接地址</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/2026-11-26-free-shadowrocket-node.htm" title="11月26日|Clash节点/V2ray节点/SSR节点/Trojan节点/Shadowrocket节点/Singbox节点每天更新19.3M/S免费节点订阅链接地址">11月26日|Clash节点/V2ray节点/SSR节点/Trojan节点/Shadowrocket节点/Singbox节点每天更新19.3M/S免费节点订阅链接地址</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/2026-11-8-free-v2ray.htm" title="11月8日|Clash节点/Shadowrocket节点/V2ray节点/Trojan节点/Singbox节点/SSR节点每天更新22M/S免费节点订阅链接地址">11月8日|Clash节点/Shadowrocket节点/V2ray节点/Trojan节点/Singbox节点/SSR节点每天更新22M/S免费节点订阅链接地址</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/2026-11-14-free-v2ray.htm" title="11月14日|SSR节点/V2ray节点/Clash节点/Shadowrocket节点/Trojan节点/Singbox节点每天更新18.4M/S免费节点订阅链接地址">11月14日|SSR节点/V2ray节点/Clash节点/Shadowrocket节点/Trojan节点/Singbox节点每天更新18.4M/S免费节点订阅链接地址</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/2026-11-28-node-share.htm" title="11月28日|Singbox节点/SSR节点/Trojan节点/V2ray节点/Clash节点/Shadowrocket节点每天更新22.2M/S免费节点订阅链接地址">11月28日|Singbox节点/SSR节点/Trojan节点/V2ray节点/Clash节点/Shadowrocket节点每天更新22.2M/S免费节点订阅链接地址</a><hr /></li>
                     </ul>
     </div>
 </div>
@@ -455,10 +455,10 @@ VPN通过加密隧道将用户流量转发到中转服务器，再由该服务�
     <div class="panel-body">
         <ul class="p-0 x-0" style="list-style: none;margin: 0;padding: 0;">
                         <li class="py-2">
-                <h4><span class="badge" style="float: right;">26</span> <a href="/date/2026-11/" title="2026-11 归档">2026-11</a></h4>
+                <h4><span class="badge" style="float: right;">5</span> <a href="/date/2026-12/" title="2026-12 归档">2026-12</a></h4>
             </li>
                         <li class="py-2">
-                <h4><span class="badge" style="float: right;">21</span> <a href="/date/2026-10/" title="2026-10 归档">2026-10</a></h4>
+                <h4><span class="badge" style="float: right;">25</span> <a href="/date/2026-11/" title="2026-11 归档">2026-11</a></h4>
             </li>
                     </ul>
     </div>
